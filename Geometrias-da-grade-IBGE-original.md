@@ -1,0 +1,61 @@
+Adaptando a função de Load para criar tabela simples de 
+
+```sql
+CREATE TABLE grid_ibge.tmp_censo2010_geom (
+  gid bigint NOT NULL PRIMARY KEY,  -- ID da compacta
+  quadrante smallint NOT NULL, -- original
+  id_unico text,
+  geom geometry(Polygon,952019) -- Célula Albers
+);
+
+CREATE or replace FUNCTION grid_ibge.tmp_censo2010_geom_load(p_tabgrade text) RETURNS text AS $f$
+DECLARE
+  q0 text;
+  r0 int;
+BEGIN
+  RAISE NOTICE ' Processando % ...', p_tabgrade;
+  q0 := $$
+   coredata AS (
+    SELECT quadrante, id_unico,
+         substr(id_unico,1,4)='200M' AS is_200m,
+         ST_X(geom2)::real gx, ST_Y(geom2)::real gy,
+         geom
+    FROM (
+     SELECT quadrante::smallint AS quadrante,
+            id_unico, geom,
+            ST_Centroid(geom) AS geom2
+     FROM ( SELECT quadrante, id_unico, ST_Transform( geom, 952019 ) AS geom FROM tg ) t_aux
+    ) t
+   ),
+   ins AS (
+   INSERT INTO grid_ibge.tmp_censo2010_geom(gid, quadrante, id_unico, geom)
+     SELECT grid_ibge.coordinate_encode(gx,gy,is_200m), id_unico, geom
+     FROM coredata
+     ORDER BY 1
+   RETURNING 1
+   )
+   SELECT COUNT(*) FROM ins
+ $$;
+ EXECUTE format(
+    'WITH tg AS (SELECT * FROM %s), %s'
+    ,  p_tabgrade, q0
+ ) INTO r0;
+ -- ... and EXECUTE DROP!
+ RETURN p_tabgrade||': '|| r0::text || ' itens inseridos';
+END;
+$f$ LANGUAGE PLpgSQL;
+
+------------
+CREATE or replace VIEW vw_tmp_ibgetabs AS
+  SELECT  table_name
+  FROM information_schema.tables
+  WHERE table_schema='public' AND table_name LIKE 'grade_id%'
+  ORDER BY table_name
+;
+
+--- INGESTÃO:
+
+DELETE FROM grid_ibge.tmp_censo2010_geom; -- is a refresh, ignores old data.
+SELECT grid_ibge.tmp_censo2010_geom_load(table_name) FROM vw_tmp_ibgetabs;
+
+```
