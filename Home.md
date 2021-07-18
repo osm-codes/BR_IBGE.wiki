@@ -1,6 +1,6 @@
 Lembretes:
 
-* incluir o zip somente depois de confirmado o arredondamento correto e com a equipe a decisão final de projeto. Foco é apenas compatibilidade com nome de célula.
+* incluir o zip somente depois de confirmado o arredondamento correto e com a equipe a decisão final de projeto. Foco é apenas compatibilidade entre nome de célula origibal, mas fica pendente a decisão de registrar no *gid* ou o centroide ou o nome original.
 
 * instruções para preparo do *git LFS*, conforme https://packagecloud.io/github/git-lfs/install depois https://git-lfs.github.com/
 
