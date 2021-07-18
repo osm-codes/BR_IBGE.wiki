@@ -1,11 +1,12 @@
 Adaptando a função de Load para criar tabela simples de 
 
 ```sql
+DROP TABLE grid_ibge.tmp_censo2010_geom CASCADE;
 CREATE TABLE grid_ibge.tmp_censo2010_geom (
   gid bigint NOT NULL PRIMARY KEY,  -- ID da compacta
   quadrante smallint NOT NULL, -- original
   id_unico text,
-  geom geometry(Polygon,952019) -- Célula Albers
+  geom geometry(MultiPolygon,952019) -- Célula Albers
 );
 
 CREATE or replace FUNCTION grid_ibge.tmp_censo2010_geom_load(p_tabgrade text) RETURNS text AS $f$
@@ -21,7 +22,7 @@ BEGIN
          ST_X(geom2)::real gx, ST_Y(geom2)::real gy,
          geom
     FROM (
-     SELECT quadrante::smallint AS quadrante,
+     SELECT substr(quadrante,4)::smallint AS quadrante,
             id_unico, geom,
             ST_Centroid(geom) AS geom2
      FROM ( SELECT quadrante, id_unico, ST_Transform( geom, 952019 ) AS geom FROM tg ) t_aux
@@ -29,7 +30,7 @@ BEGIN
    ),
    ins AS (
    INSERT INTO grid_ibge.tmp_censo2010_geom(gid, quadrante, id_unico, geom)
-     SELECT grid_ibge.coordinate_encode(gx,gy,is_200m), id_unico, geom
+     SELECT grid_ibge.coordinate_encode(gx,gy,is_200m), quadrante, id_unico, geom
      FROM coredata
      ORDER BY 1
    RETURNING 1
