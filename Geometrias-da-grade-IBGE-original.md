@@ -1,4 +1,4 @@
-Adaptando a função de Load para criar tabela simples de 
+Adaptando a função de Load para criar tabela simples de gid e geometria.
 
 ```sql
 DROP TABLE grid_ibge.tmp_censo2010_geom CASCADE;
@@ -20,7 +20,7 @@ BEGIN
     SELECT quadrante, id_unico,
          substr(id_unico,1,4)='200M' AS is_200m,
          ST_X(geom2)::real gx, ST_Y(geom2)::real gy,
-         geom
+         ST_Simplify(geom) AS geom
     FROM (
      SELECT substr(quadrante,4)::smallint AS quadrante,
             id_unico, geom,
@@ -59,4 +59,11 @@ CREATE or replace VIEW vw_tmp_ibgetabs AS
 DELETE FROM grid_ibge.tmp_censo2010_geom; -- is a refresh, ignores old data.
 SELECT grid_ibge.tmp_censo2010_geom_load(table_name) FROM vw_tmp_ibgetabs;
 
+-- teste:
+SELECT round(st_area(geom)) area ,  count(*) n FROM grid_ibge.tmp_censo2010_geom group by 1;
+--  area   |    n    
+--   40000 | 4610350  
+-- 1000000 | 8676139
 ```
+
+
