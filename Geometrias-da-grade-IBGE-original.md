@@ -60,10 +60,16 @@ DELETE FROM grid_ibge.tmp_censo2010_geom; -- is a refresh, ignores old data.
 SELECT grid_ibge.tmp_censo2010_geom_load(table_name) FROM vw_tmp_ibgetabs;
 
 -- teste:
-SELECT round(st_area(geom)) area ,  count(*) n FROM grid_ibge.tmp_censo2010_geom group by 1;
---  area   |    n    
---   40000 | 4610350  
--- 1000000 | 8676139
+SELECT round(st_area(t.geom)) area, MAX(t.gid>>60) nivel, COUNT(*) n 
+FROM grid_ibge.tmp_censo2010_geom t
+-- FROM  grid_ibge.tmp_censo2010_geom t INNER JOIN grid_ibge.censo2010_info c ON t.gid=c.gid
+-- WHERE gid > (6::bigint << 60)  -- restringe nivel 6
+GROUP BY 1;
+--  area   | nivel |    n    
+--   40000 |     6 | 4610350
+-- 1000000 |     5 | 8676139
+
 ```
+
 
 
