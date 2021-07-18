@@ -71,5 +71,34 @@ GROUP BY 1;
 
 ```
 
+Rodando em true:
 
+```
+
+      resource       | tables | tot_bytes  | tot_size | tot_lines | bytes_per_line 
+---------------------+--------+------------+----------+-----------+----------------
+ Grade IBGE original |     56 | 4311826432 | 4112 MB  |  13286489 |            325
+ Grade compacta      |      1 |  726310912 | 693 MB   |  13919652 |             52
+(2 rows)
+
+ nivel | n_compact_cells 
+-------+-----------------
+     0 |              56
+     3 |           90624
+     4 |          358069
+     5 |         8860553
+     6 |         4610350
+(5 rows)
+
+REFRESH MATERIALIZED VIEW
+REFRESH MATERIALIZED VIEW
+ x10_min  | x10_max  
+----------+----------
+ 28095000 | 76205000
+(1 row)
+
+ y10_min  |  y10_max  
+----------+-----------
+ 75995000 | 119205000
+```
 
