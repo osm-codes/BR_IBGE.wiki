@@ -1,4 +1,17 @@
 
+Os pontos de referência de nome id_unico do IBGE, nas grades 1KM e 200M, tem sua localização indicada abaixo.
+ 
+![](assets/ibge_id04-poinAndBox2.png)
+
+A ideia de deslocamento é para evidar confusão quando utilizadas conjuntamente.
+
+Para entender melhor a direção dos eixos na representação usual das coordenadas XY Albers, 
+![](assets/ibge_id04-poinAndBox3-XY.png)
+ 
+Por fim, a grade de 5KM em diante (10KM, 50KM, etc.) seguem a referência no canto inferior esquerdo como 1KM. 
+![](assets/ibge_id04-5km-union1.png)
+
+
 ```sql
 DROP TABLE IF EXISTS grade_id04_pts;
 CREATE TABLE grade_id04_pts AS
