@@ -12,3 +12,8 @@ Testes de "bate" com a célula original do shapfile.
 
 2. ..
  
+-----
+
+Talvez tenhamos de mudar a estratégia da "busca por ponto central" para "busca por ponto de referência", desde que excluindo nível 6.
+
+
