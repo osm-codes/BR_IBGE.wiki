@@ -39,6 +39,27 @@ CREATE VIEW vw_grade_all AS
  UNION ALL SELECT  * FROM grade_id39
  UNION ALL SELECT  * FROM grade_id42
 ;
+---
+
+CREATE FUNCTION geouri_to_albers(geoURI text) RETURNS geometry AS $f$
+    SELECT ST_Transform( ST_SetSRID( ST_MakePoint(p[2]::float,p[1]::float),4326), 952019 )
+    FROM ( SELECT regexp_match(geoURI,'^geo:([+\-]?\d+\.?\d*),([+\-]?\d+\.?\d*)(?:;.+)?$') ) t1(p)
+$f$ LANGUAGE SQL IMMUTABLE;
+
+CREATE FUNCTION geouri_to_xypoint(geoURI text) RETURNS int[] AS $f$
+  SELECT array[round(ST_X(geom))::int, round(ST_Y(geom))::int]
+  FROM (SELECT geouri_to_albers(geoURI) ) t(geom)
+$f$ LANGUAGE SQL IMMUTABLE;
+
+CREATE FUNCTION geouri_to_albers(geoURI text) RETURNS text[] AS $f$
+  SELECT array[geoURI, g.id_unico, g.quadrante]
+  FROM vw_grade_all g, (
+    SELECT ST_Transform( ST_SetSRID( ST_MakePoint(p[2]::float,p[1]::float),4326), 952019 ) as pt_geom
+    FROM ( SELECT regexp_match(geoURI,'^geo:([+\-]?\d+\.?\d*),([+\-]?\d+\.?\d*)(?:;.+)?$') ) t1(p)
+  ) t2 
+  WHERE g.geom && t2.pt_geom
+  LIMIT 1
+$f$ LANGUAGE SQL IMMUTABLE;
 
 CREATE FUNCTION grade_all_search(geoURI text) RETURNS text[] AS $f$
   SELECT array[geoURI, g.id_unico, g.quadrante]
