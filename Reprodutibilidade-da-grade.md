@@ -50,6 +50,7 @@ CREATE FUNCTION grade_all_search(geoURI text) RETURNS text[] AS $f$
   LIMIT 1
 $f$ LANGUAGE SQL IMMUTABLE;
 
+select grade_all_search('geo:-9.97544,-67.83122');
 select grade_all_search('geo:-3.130278,-60.023333');
 select grade_all_search('geo:3.86139,-51.79611');
 select grade_all_search('geo:3.8569,-51.82561');
