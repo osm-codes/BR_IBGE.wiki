@@ -1,56 +1,61 @@
-grade_id04
-grade_id13
-grade_id14
-grade_id15
-grade_id23
-grade_id24
-grade_id25
-grade_id26
-grade_id27
-grade_id33
-grade_id34
-grade_id35
-grade_id36
-grade_id37
-grade_id39
-grade_id42
-grade_id43
-grade_id44
-grade_id45
-grade_id46
-grade_id47
-grade_id50
-grade_id51
-grade_id52
-grade_id53
-grade_id54
-grade_id55
-grade_id56
-grade_id57
-grade_id58
-grade_id60
-grade_id61
-grade_id62
-grade_id63
-grade_id64
-grade_id65
-grade_id66
-grade_id67
-grade_id68
-grade_id69
-grade_id70
-grade_id71
-grade_id72
-grade_id73
-grade_id74
-grade_id75
-grade_id76
-grade_id77
-grade_id80
-grade_id81
-grade_id82
-grade_id83
-grade_id84
-grade_id85
-grade_id92
-grade_id93
+
+```sql
+CREATE VIEW grade_all_ids AS
+SELECT * FROM grade_id04
+UNION ALL SELECT * FROM  grade_id13
+UNION ALL SELECT * FROM  grade_id14
+UNION ALL SELECT * FROM  grade_id15
+UNION ALL SELECT * FROM  grade_id23
+UNION ALL SELECT * FROM  grade_id24
+UNION ALL SELECT * FROM  grade_id25
+UNION ALL SELECT * FROM  grade_id26
+UNION ALL SELECT * FROM  grade_id27
+UNION ALL SELECT * FROM  grade_id33
+UNION ALL SELECT * FROM  grade_id34
+UNION ALL SELECT * FROM  grade_id35
+UNION ALL SELECT * FROM  grade_id36
+UNION ALL SELECT * FROM  grade_id37
+UNION ALL SELECT * FROM  grade_id39
+UNION ALL SELECT * FROM  grade_id42
+UNION ALL SELECT * FROM  grade_id43
+UNION ALL SELECT * FROM  grade_id44
+UNION ALL SELECT * FROM  grade_id45
+UNION ALL SELECT * FROM  grade_id46
+UNION ALL SELECT * FROM  grade_id47
+UNION ALL SELECT * FROM  grade_id50
+UNION ALL SELECT * FROM  grade_id51
+UNION ALL SELECT * FROM  grade_id52
+UNION ALL SELECT * FROM  grade_id53
+UNION ALL SELECT * FROM  grade_id54
+UNION ALL SELECT * FROM  grade_id55
+UNION ALL SELECT * FROM  grade_id56
+UNION ALL SELECT * FROM  grade_id57
+UNION ALL SELECT * FROM  grade_id58
+UNION ALL SELECT * FROM  grade_id60
+UNION ALL SELECT * FROM  grade_id61
+UNION ALL SELECT * FROM  grade_id62
+UNION ALL SELECT * FROM  grade_id63
+UNION ALL SELECT * FROM  grade_id64
+UNION ALL SELECT * FROM  grade_id65
+UNION ALL SELECT * FROM  grade_id66
+UNION ALL SELECT * FROM  grade_id67
+UNION ALL SELECT * FROM  grade_id68
+UNION ALL SELECT * FROM  grade_id69
+UNION ALL SELECT * FROM  grade_id70
+UNION ALL SELECT * FROM  grade_id71
+UNION ALL SELECT * FROM  grade_id72
+UNION ALL SELECT * FROM  grade_id73
+UNION ALL SELECT * FROM  grade_id74
+UNION ALL SELECT * FROM  grade_id75
+UNION ALL SELECT * FROM  grade_id76
+UNION ALL SELECT * FROM  grade_id77
+UNION ALL SELECT * FROM  grade_id80
+UNION ALL SELECT * FROM  grade_id81
+UNION ALL SELECT * FROM  grade_id82
+UNION ALL SELECT * FROM  grade_id83
+UNION ALL SELECT * FROM  grade_id84
+UNION ALL SELECT * FROM  grade_id85
+UNION ALL SELECT * FROM  grade_id92
+UNION ALL SELECT * FROM  grade_id93
+;
+```
