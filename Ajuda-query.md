@@ -65,7 +65,7 @@ CREATE FUNCTION grade_all_ids_search_latlon(
 ) RETURNS TABLE (LIKE grade_id04) AS $f$
   SELECT g.*
   FROM  grade_all_ids g,
-        ( ST_SetSRID( ST_MakePoint(lon,lat),4326) ) t(pt_geom)
+        ( SELECT ST_SetSRID( ST_MakePoint(lon,lat),4326) ) t(pt_geom)
   WHERE g.geom && t.pt_geom
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
