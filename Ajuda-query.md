@@ -58,4 +58,14 @@ UNION ALL SELECT * FROM  grade_id85
 UNION ALL SELECT * FROM  grade_id92
 UNION ALL SELECT * FROM  grade_id93
 ;
+
+
+CREATE FUNCTION grade_all_ids_search_latlon(
+  lat real, lon real
+) RETURNS TABLE (LIKE grade_id04) AS $f$
+  SELECT g.*
+  FROM  grade_all_ids g,
+        ( ST_SetSRID( ST_MakePoint(lon,lat),4326) ) t(pt_geom)
+  WHERE g.geom && t.pt_geom
+$f$ LANGUAGE SQL IMMUTABLE;
 ```
