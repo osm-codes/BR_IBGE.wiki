@@ -133,10 +133,24 @@ SELECT  * FROM grade_all_ids_search_latlon(-23.550385,-46.633956);
 SELECT quadrante, id_unico, nome_10km, nome_50km
 FROM  grade_all_ids_sample LIMIT 2;
 
-SELECT grid_ibge.xy_to_quadrante(x,y) as my_quad, quadrante, id_unico, x, y
-FROM ( 
-  SELECT *, round(st_x(geom2))::int X, round(st_Y(geom2))::int Y
-  FROM ( SELECT *, ST_Transform( ST_Centroid(geom), 952019) as geom2 FROM  grade_all_ids_sample LIMIT 10000 ) t1
-) t2 LIMIT 10;
+SELECT COUNT(*) FROM grade_all_ids_sample; -- ~1200
 
+SELECT COUNT(*) FROM grade_all_ids_sample t, LATERAL ST_DumpPoints(t.geom) g; -- ~6400
+
+---
+SELECT COUNT(*) tot,
+       COUNT(*) FILTER (WHERE NOT(is_equal) ) AS tot_false,
+       array_agg(item) FILTER (WHERE NOT(is_equal) ) AS quads_false
+FROM (
+ SELECT quadrante,
+        grid_ibge.xy_to_quadrante_text(x,y) = quadrante AS is_equal,
+        quadrante||'-'||x::text||'_'||y::text as item
+ FROM (
+   SELECT t1.quadrante, round(st_x(g.geom))::int x, round(st_y(g.geom))::int y
+   FROM (
+     SELECT quadrante, ST_Transform( st_simplify(geom,0.00001), 952019) as geom
+     FROM grade_all_ids_sample
+   ) t1, LATERAL ST_DumpPoints(t1.geom) g
+ ) t2  order by 1,2,3
+) t3;
 ```
