@@ -33,4 +33,8 @@ CREATE TABLE grade_id04_relatedFF2F11212 AS
 
 Os resultados mais curiosos são de `212101212`, ilustrados abaixo:
 
-...
+![](https://github.com/osm-codes/BR_IBGE/raw/main/assets/BR_IBGE-id04_related21210212.png)
+
+Zoom numa interseção de áreas de célula:
+
+![](https://github.com/osm-codes/BR_IBGE/raw/main/assets/BR_IBGE-id04_related21210212-zoom.png)
