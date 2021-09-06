@@ -6,4 +6,6 @@ Lembretes:
 
 * separação da documentação no README: talvez melhor documentar software no src/README e dados no data/README, reduzindo o volume no principal.
 
+* docs: http://addressforall.org/_foundations/NovaGradeIBGE-poster-v2.pdf
 
+* Preparo no PostGIS, ver https://wiki.openstreetmap.org/wiki/Brazil/Grade_Estat%C3%ADstica_Oficial
