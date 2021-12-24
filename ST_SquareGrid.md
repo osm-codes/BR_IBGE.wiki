@@ -2,7 +2,9 @@
 Conferir se bate geometrias ST_SquareGrid com as da biblioteca https://github.com/osm-codes/BR_IBGE/blob/main/src/step4_prepareGridLibs.sql
 
 ## Encaixe do país
-Não permite ajuste de origem, portanto não permite compatibilizar a grade.
+Não permite ajuste de origem, portanto não permite compatibilizar a grade. Compare com o original, https://github.com/osm-codes/BR_IBGE/blob/main/data/grid_ibge100km.geojson
+
+![](https://github.com/osm-codes/BR_IBGE/raw/main/assets/ST_SquareGrid-FitToPoly-no.png)
 
 ```sql
 DROP table pgis_grid_500km;
@@ -67,7 +69,10 @@ WITH
 ```
 
 ## Encaixe em célula ou grupo de células
-Funciona, mas não traz grande vantagem exceto talvez em rapidez da view.
+
+Funciona, mas não traz grande vantagem exceto talvez em rapidez da view. Conferir com caso exato se ainda assim acrescenta vizinha externa.
+
+![](https://github.com/osm-codes/BR_IBGE/raw/main/assets/ST_SquareGrid-FitToCell-yes.png)
 
 ```sql
 CREATE TABLE pgis_grid_100b AS
