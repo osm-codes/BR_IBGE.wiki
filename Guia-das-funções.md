@@ -2,8 +2,7 @@
 <table><tr><td> Function / Description / Example </td></tr><tr>
 <td>
   <b><code>draw_cell(</code></b><i>integer, integer, integer, boolean, integer</i><b><code>)</code> → </b> <i>geometry</i>
-    <p class="pgdoc_comment">Draws a square-cell centered on the requested point, with requested radius (half side) and optional translation and SRID.</
-p>  
+    <p class="pgdoc_comment">Draws a square-cell centered on the requested point, with requested radius (half side) and optional translation and SRID.
 </td>
 </tr><tr>
 <td>
